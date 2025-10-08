@@ -1,0 +1,124 @@
+import java.util.Scanner;
+
+class Calculator {
+    public int add(int a, int b) {
+        return a + b;
+    }
+
+    public double add(double x, double y) {
+        return x + y;
+    }
+
+    public int add(int p, int q, int r) {
+        return p + q + r;
+    }
+
+    public int subtract(int a, int b) {
+        return a - b;
+    }
+
+    public double multiply(double x, double y) {
+        return x * y;
+    }
+
+    public double divide(int dividend, int divisor) {
+        try {
+            if (divisor == 0) {
+                throw new ArithmeticException("Division by zero is not allowed!");
+            }
+            return (double) dividend / divisor;
+        } catch (ArithmeticException ex) {
+            System.out.println(ex.getMessage());
+            return 0;
+        }
+    }
+}
+
+class UserInterface {
+    private Scanner scanner = new Scanner(System.in);
+    private Calculator calc = new Calculator();
+
+    public void handleAddition() {
+        System.out.println("Choose type of addition:");
+        System.out.println("1. Add two integers");
+        System.out.println("2. Add two doubles");
+        System.out.println("3. Add three integers");
+        System.out.print("Enter your choice: ");
+        int selection = scanner.nextInt();
+
+        switch (selection) {
+            case 1 -> {
+                System.out.print("Enter two integers: ");
+                int numA = scanner.nextInt();
+                int numB = scanner.nextInt();
+                System.out.println("Result: " + calc.add(numA, numB));
+            }
+            case 2 -> {
+                System.out.print("Enter two double values: ");
+                double valA = scanner.nextDouble();
+                double valB = scanner.nextDouble();
+                System.out.println("Result: " + calc.add(valA, valB));
+            }
+            case 3 -> {
+                System.out.print("Enter three integers: ");
+                int numA = scanner.nextInt();
+                int numB = scanner.nextInt();
+                int numC = scanner.nextInt();
+                System.out.println("Result: " + calc.add(numA, numB, numC));
+            }
+            default -> System.out.println("Invalid option selected!");
+        }
+    }
+
+    public void handleSubtraction() {
+        System.out.print("Enter two integers: ");
+        int firstNum = scanner.nextInt();
+        int secondNum = scanner.nextInt();
+        System.out.println("Result: " + calc.subtract(firstNum, secondNum));
+    }
+
+    public void handleMultiplication() {
+        System.out.print("Enter two double values: ");
+        double val1 = scanner.nextDouble();
+        double val2 = scanner.nextDouble();
+        System.out.println("Result: " + calc.multiply(val1, val2));
+    }
+
+    public void handleDivision() {
+        System.out.print("Enter two integers: ");
+        int numerator = scanner.nextInt();
+        int denominator = scanner.nextInt();
+        double divisionResult = calc.divide(numerator, denominator);
+        System.out.println("Result: " + divisionResult);
+    }
+
+    public void displayMainMenu() {
+        int userChoice;
+        do {
+            System.out.println("\n=== Calculator Menu ===");
+            System.out.println("1. Addition");
+            System.out.println("2. Subtraction");
+            System.out.println("3. Multiplication");
+            System.out.println("4. Division");
+            System.out.println("5. Exit");
+            System.out.print("Enter your choice: ");
+            userChoice = scanner.nextInt();
+
+            switch (userChoice) {
+                case 1 -> handleAddition();
+                case 2 -> handleSubtraction();
+                case 3 -> handleMultiplication();
+                case 4 -> handleDivision();
+                case 5 -> System.out.println("Exiting... Thank you for using the calculator!");
+                default -> System.out.println("Invalid choice! Please try again.");
+            }
+        } while (userChoice != 5);
+    }
+}
+
+public class CalculatorApplication {
+    public static void main(String[] args) {
+        UserInterface interfaceObj = new UserInterface();
+        interfaceObj.displayMainMenu();
+    }
+}
